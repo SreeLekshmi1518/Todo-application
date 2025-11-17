@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 85vh;">
+  <div class="card shadow-lg p-4" style="width: 400px; border-radius: 15px; background-color: #ffffff;">
+    
+    <h2 class="text-center mb-4" style="color:#62040b; font-weight:600;">LOGIN</h2>
+    
+    <form method="post" class="text-start">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="d-grid">
+        <button type="submit" class="btn" style="background-color:#62040b; color:white; font-weight:500;">
+          Login
+        </button>
+      </div>
+    </form>
+    
+    <p class="text-center mt-3 mb-0" style="font-size: 15px;">
+      Don't have an account?
+      <a href="{% url 'signup' %}" style="color:#62040b; text-decoration:none; font-weight:500;">Signup here</a>.
+    </p>
+  </div>
+</div>
+<style>
+  /* Make all inputs full width and nicely padded */
+  form input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    margin-bottom: 12px;
+  }
+
+  /* Style labels */
+  form label {
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  /* Optional: focus effect */
+  form input:focus {
+    outline: none;
+    border-color: #62040b;
+    box-shadow: 0 0 5px rgba(98, 4, 11, 0.3);
+  }
+</style>
+
+{% endblock %}

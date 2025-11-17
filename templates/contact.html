@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg p-4" style="border-radius: 15px; background-color: #ffffff;">
+        <h2 class="text-center mb-3" style="color:#62040b; font-weight:600;">CONTACT US!</h2>
+        <p class="text-center mb-4" style="font-size: 16px; color: #555;">
+          We'd love to hear from you! Whether you have a question, feedback, or just want to say hi, reach out to us.
+        </p>
+
+        <!-- Contact Details -->
+        <div class="mb-4">
+          <p><strong>Email:</strong> <a href="mailto:support@todoapp.com" style="color:#62040b; text-decoration:none;">support@todoapp.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+911234567890" style="color:#62040b; text-decoration:none;">+91 12345 67890</a></p>
+          <p><strong>Address:</strong> 123 Todo St, Productivity City, India</p>
+        </div>
+
+        <!-- Contact Form -->
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Your name" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="Your email" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" id="message" name="message" rows="4" placeholder="Your message" required></textarea>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn" style="background-color:#62040b; color:white; font-weight:500; padding:10px 0;">
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  body {
+    background-color: #f8f9fa;
+  }
+  .card input, .card textarea {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 10px 12px;
+  }
+  .card input:focus, .card textarea:focus{
+    border-color: #62040b;
+    box-shadow: 0 0 5px rgba(98,4,11,0.3);
+    outline: none;
+  }
+  .form-label {
+    font-weight: 500;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+{% endblock %}
